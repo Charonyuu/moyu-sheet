@@ -295,7 +295,7 @@ $('addForm').onsubmit = addCode;
 const refererRule = chrome.declarativeNetRequest.updateSessionRules({
   removeRuleIds: [1],
   addRules: [{ id: 1, priority: 1, action: { type: 'modifyHeaders', requestHeaders: [{ header: 'referer', operation: 'set', value: 'https://moyu-sheet.local/' }] },
-    condition: { requestDomains: ['youtube-nocookie.com', 'youtube.com'], resourceTypes: ['sub_frame'], initiatorDomains: [chrome.runtime.id] } }],
+    condition: { requestDomains: ['www.youtube-nocookie.com'], resourceTypes: ['sub_frame'], initiatorDomains: [chrome.runtime.id] } }],
 });
 
 chrome.storage.local.get(DEFAULTS, async (got) => {

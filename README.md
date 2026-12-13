@@ -17,13 +17,14 @@ Chrome 線上應用程式商店版本審核中，上架後會放連結。
 
 ## YouTube 嵌入的坑
 
-擴充自己的頁面（`chrome-extension://`）嵌 YouTube 會出現「錯誤 153」（沒有 Referer）。`sheet.js` 開頭用 declarativeNetRequest **session rule**、`initiatorDomains: [擴充 id]` 只替本擴充發出的內嵌補 Referer，而且要在建 iframe 之前設好。第一次試在背景頁註冊 dynamic rule 沒成功，現行寫法實測能播。點影片後焦點會進 iframe，`sheet.js` 會把焦點拉回來，Esc 才一直有效。
+擴充自己的頁面（`chrome-extension://`）嵌 YouTube 會出現「錯誤 153」（沒有 Referer）。`sheet.js` 開頭用 declarativeNetRequest（權限是不跳警告的 `declarativeNetRequestWithHostAccess`，只對 `www.youtube-nocookie.com` 有效）**session rule**、`initiatorDomains: [擴充 id]` 只替本擴充發出的內嵌補 Referer，而且要在建 iframe 之前設好。第一次試在背景頁註冊 dynamic rule 沒成功，現行寫法實測能播。點影片後焦點會進 iframe，`sheet.js` 會把焦點拉回來，Esc 才一直有效。
 
 ## 檔案
 
 - `sheet.html/css/js`：試算表頁（報價、影片物件、老闆鍵、設定）
 - `lib.js`：純函式（網址解析、報價解析、格式化）
 - `popup.html/js`、`background.js`（快捷鍵）
+- `promo/store-shots.cjs`：拍商店截圖和小型宣傳圖（`promo/tile.html`）
 
 ## 測試
 
@@ -40,6 +41,10 @@ e2e 用 `~/ig-get` 的 playwright-core 和 Playwright 的 Chrome for Testing（�
 ## 安裝（開發者模式）
 
 `chrome://extensions` → 開啟開發人員模式 → 載入未封裝項目 → 選這個資料夾。
+
+## 隱私
+
+不蒐集任何資料，設定只存在瀏覽器，詳見 [PRIVACY.md](PRIVACY.md)。
 
 ## 授權
 
