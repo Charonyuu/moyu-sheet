@@ -1,0 +1,39 @@
+{
+  "manifest_version": 3,
+  "name": "試算表摸魚",
+  "version": "0.1.0",
+  "description": "打開一張看起來像報表的試算表：自選股收盤與盤中報價、塞進儲存格的影片，按 Esc 換成正經預算表。",
+  "icons": {
+    "16": "icons/16.png",
+    "32": "icons/32.png",
+    "48": "icons/48.png",
+    "128": "icons/128.png"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/16.png",
+      "32": "icons/32.png"
+    }
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "permissions": [
+    "storage",
+    "declarativeNetRequest"
+  ],
+  "host_permissions": [
+    "https://mis.twse.com.tw/*",
+    "https://www.youtube-nocookie.com/*",
+    "https://www.youtube.com/*"
+  ],
+  "commands": {
+    "open-sheet": {
+      "suggested_key": {
+        "default": "Alt+Shift+S"
+      },
+      "description": "開啟試算表"
+    }
+  }
+}

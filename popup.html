@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<title>試算表摸魚</title>
+<style>
+body { margin: 0; }
+a { color: #2b4c7e; text-decoration: none; } a:hover { color: #1b3459; }
+.p { width: 340px; height: 460px; box-sizing: border-box; padding: 20px; background: #fff; font-family: -apple-system, 'PingFang TC', 'Noto Sans TC', sans-serif; color: #1f2329; display: flex; flex-direction: column; gap: 16px; }
+.brand { display: flex; align-items: center; gap: 10px; font-size: 16px; font-weight: 600; }
+.hero { background: #f4f6fa; border-radius: 10px; padding: 14px 16px; display: flex; align-items: center; justify-content: space-between; }
+.hero div { display: flex; flex-direction: column; gap: 4px; font-size: 13px; color: #4b5260; }
+.open { height: 44px; display: flex; align-items: center; justify-content: center; background: #2b4c7e; color: #fff; border-radius: 8px; font-size: 15px; font-weight: 600; }
+.open:hover { background: #1b3459; color: #fff; }
+.rows { display: flex; flex-direction: column; font-size: 14px; }
+.rows > div { display: flex; justify-content: space-between; align-items: center; height: 40px; border-bottom: 1px solid #eef0f3; }
+.rows > div:last-child { border-bottom: 0; }
+kbd { font-family: Menlo, monospace; font-size: 12px; padding: 3px 8px; border: 1px solid #d6d9df; border-radius: 4px; background: #f7f8fa; }
+.grow { flex-grow: 1; }
+.note { margin: 0; font-size: 11px; line-height: 1.5; color: #6b7280; }
+</style>
+</head>
+<body>
+<div class="p">
+<div class="brand"><svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><rect x="1" y="1" width="26" height="26" rx="6" fill="#2b4c7e"/><path d="M7 10.5h14M7 15h14M7 19.5h14M12 7v14M17 7v14" stroke="#fff" stroke-width="1.4" opacity=".9"/><rect x="7" y="7" width="14" height="14" rx="1.5" fill="none" stroke="#fff" stroke-width="1.4"/></svg>試算表摸魚</div>
+<div class="hero">
+<div><span>看起來在做報表</span><span>其實在看盤、看影片</span></div>
+<svg width="120" height="44" viewBox="0 0 120 44" aria-hidden="true"><path d="M8 22c14-14 40-16 58 0-18 16-44 14-58 0z" fill="none" stroke="#2b4c7e" stroke-width="1.6"/><path d="M66 22 82 10v24z" fill="none" stroke="#2b4c7e" stroke-width="1.6" stroke-linejoin="round"/><circle cx="22" cy="19" r="1.8" fill="#2b4c7e"/><path d="M30 14v16M38 12v20M46 13v18M54 16v12" stroke="#2b4c7e" stroke-width="1" opacity=".45"/><path d="M92 14c4 2 4 6 0 8M100 10c7 4 7 10 0 14M108 6c10 6 10 14 0 20" fill="none" stroke="#9aa8c0" stroke-width="1.4" stroke-linecap="round"/></svg>
+</div>
+<a class="open" href="#" id="open">開啟試算表</a>
+<div class="rows">
+<div>老闆鍵<kbd>Esc</kbd></div>
+<div>快速開啟<kbd id="shortcut">Alt+Shift+S</kbd></div>
+<div><span id="count">自選股</span><a href="#" id="manage">管理</a></div>
+</div>
+<div class="grow"></div>
+<p class="note">報價取自證交所公開資訊，可能有延遲，僅供參考。資料只存在你的瀏覽器。</p>
+</div>
+<script src="popup.js"></script>
+</body>
+</html>
