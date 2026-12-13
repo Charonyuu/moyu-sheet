@@ -7,6 +7,14 @@ Chrome 擴充（MV3）。打開一張看起來像報表的試算表，裡面其�
 - 老闆鍵：Esc（影片會暫停藏起來，再按一次還原）。快速開啟：Alt+Shift+S。
 - 設定（右上滑桿圖示或 popup「管理」）：加減自選股、拖曳排序、更新頻率、老闆鍵時要不要暫停影片。資料只存在 `chrome.storage.local`。
 
+## 安裝
+
+1. 下載這個 repo（綠色 Code 按鈕 → Download ZIP，解壓縮），或 `git clone`。
+2. Chrome 開 `chrome://extensions`，打開右上角「開發人員模式」。
+3. 按「載入未封裝項目」，選這個資料夾。
+
+Chrome 線上應用程式商店版本審核中，上架後會放連結。
+
 ## YouTube 嵌入的坑
 
 擴充自己的頁面（`chrome-extension://`）嵌 YouTube 會出現「錯誤 153」（沒有 Referer）。`sheet.js` 開頭用 declarativeNetRequest **session rule**、`initiatorDomains: [擴充 id]` 只替本擴充發出的內嵌補 Referer，而且要在建 iframe 之前設好。第一次試在背景頁註冊 dynamic rule 沒成功，現行寫法實測能播。點影片後焦點會進 iframe，`sheet.js` 會把焦點拉回來，Esc 才一直有效。
@@ -32,3 +40,7 @@ e2e 用 `~/ig-get` 的 playwright-core 和 Playwright 的 Chrome for Testing（�
 ## 安裝（開發者模式）
 
 `chrome://extensions` → 開啟開發人員模式 → 載入未封裝項目 → 選這個資料夾。
+
+## 授權
+
+MIT。
